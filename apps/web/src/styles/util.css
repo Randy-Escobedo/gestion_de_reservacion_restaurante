@@ -1,0 +1,47 @@
+.input { @apply border rounded px-3 py-2 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-brand/50 border-gray-300 focus:border-brand; }
+.input-filled { @apply bg-white/80 border-transparent focus:border-brand focus:ring-brand/40; }
+.btn-primary { @apply bg-gradient-to-r from-brand to-orange-500 text-white rounded px-4 py-2 hover:from-orange-500 hover:to-brand-600 disabled:opacity-60 focus:ring-2 focus:ring-brand/40 transition; }
+.btn-secondary { @apply bg-white text-gray-800 border border-gray-300 rounded px-3 py-2 hover:bg-gray-50; }
+.btn-danger { @apply bg-red-600 text-white rounded px-3 py-2 hover:bg-red-700 disabled:opacity-60; }
+.chip { @apply inline-flex items-center gap-1 rounded-full border px-3 py-1 text-sm bg-white hover:bg-gray-50 cursor-pointer; }
+.chip-active { @apply bg-brand/10 border-brand text-brand; }
+
+/* Cards simples reutilizables */
+.card { @apply rounded-lg border bg-white shadow-sm; }
+.glass-card { @apply rounded-xl bg-white/80 backdrop-blur border border-white/60 shadow-lg; }
+.card-selectable { @apply transition hover:shadow-md cursor-pointer; }
+.card-active { @apply ring-2 ring-brand/40 border-brand; }
+.badge { @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700; }
+.badge-brand { @apply bg-brand/10 text-brand; }
+.badge-muted { @apply bg-gray-100 text-gray-600; }
+
+/* Badges de estado */
+.status { @apply inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full; }
+.status-confirmed { @apply bg-brand/10 text-brand; }
+.status-completed { @apply bg-success/10 text-success; }
+.status-cancelled { @apply bg-danger/10 text-danger; }
+.status-live { @apply bg-warning/10 text-warning; }
+
+/* Indicadores de ocupación */
+.table-card { @apply rounded-lg border p-3 flex items-center justify-between cursor-pointer transition; }
+.table-available { @apply bg-white hover:shadow-md border-green-300; }
+.table-occupied { @apply bg-danger/10 border-danger cursor-not-allowed; }
+.table-selected { @apply ring-2 ring-brand/50 border-brand; }
+.dot { @apply inline-block w-2 h-2 rounded-full; }
+.dot-green { @apply bg-green-500; }
+.dot-red { @apply bg-red-500; }
+.dot-brand { @apply bg-brand; }
+
+/* Mapa de mesas (tiles) */
+.tile { @apply rounded-lg p-4 text-center border transition cursor-pointer select-none; }
+.tile-available { @apply bg-white border-green-300 hover:shadow-md; }
+.tile-occupied { @apply bg-danger/10 border-danger text-danger cursor-not-allowed; }
+.tile-ineligible { @apply bg-gray-100 border-gray-300 text-gray-400 cursor-not-allowed; }
+.tile-selected { @apply ring-2 ring-brand/50 border-brand; }
+
+/* Divisores y títulos de sección */
+.divider { @apply border-t border-cream-400/40 my-2; }
+.section-title { @apply text-sm font-semibold text-gray-700; }
+
+/* Spinner para botones */
+.spinner { @apply inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent; }

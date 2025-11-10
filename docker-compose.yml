@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: reservas_db
+    environment:
+      POSTGRES_DB: reservas
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    ports:
+      - "55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: reservas_api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      CORS_ORIGIN: http://localhost:5173
+      # Horario laboral Guatemala: todos los días 08:00 a 22:30
+      BUSINESS_HOURS: mon-sun:08:00-22:30
+      # Zona horaria local para validar correctamente los rangos
+      TZ: America/Guatemala
+      DATABASE_URL: postgresql://app:app@db:5432/reservas?schema=public
+    ports:
+      - "3000:3000"
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=/api
+    container_name: reservas_web
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+
+volumes:
+  pgdata:
+    driver: local
